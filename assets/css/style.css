@@ -446,8 +446,56 @@ form {
         font-size: 40px;
     }
 
-    /* dashboard buttons never wider than the screen */
+        /* --- Less scrolling on phones --- */
+
+    /* Front page: less space above the title and buttons */
+    .dashboard-container {
+        margin-top: 0;
+        padding: 10px;
+    }
+
+    .dashboard-nav-buttons {
+        margin-top: 20px;
+        gap: 12px;
+    }
+
+    /* Front page buttons AND category folders: 2 per row, shorter */
     .dashboard-btn {
-        width: min(300px, 90vw);
+        width: calc(50% - 6px);
+        height: 90px;
+        font-size: 17px;
+        text-align: center;
+        padding: 8px;
+    }
+
+    /* Item cards: smaller photo, tighter spacing */
+    #items-container {
+        row-gap: 12px;
+    }
+
+    .item-card {
+        margin-top: 0;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .item-image {
+        width: 110px;
+        height: 110px;
+        object-fit: cover; /* crop neatly instead of squashing the photo */
+    }
+
+    .item-card h2 {
+        font-size: 18px;
+        margin: 0 0 6px 0;
+    }
+
+    .item-card p {
+        margin: 4px 0;
+        font-size: 14px;
+    }
+
+    .item-label {
+        font-size: 14px;
     }
 }
