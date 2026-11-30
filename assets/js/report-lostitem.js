@@ -101,7 +101,7 @@ formElement.addEventListener("submit", async (event) => {
         await addDoc(lostItemsCollection, newLostItem);
 
         // navigate to the lost items page
-        window.location.href = "lostitems.html";
+        window.location.href = "lostitems.html?category=" + encodeURIComponent(category) + "&submitted=1";
     } catch (error) {
         // If anything fails, let the user know and allow them to try again
         console.error("Reporting lost item failed:", error);

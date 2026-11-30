@@ -3,6 +3,7 @@
 import { db } from "./firebase.js"
 import { getDocs, collection } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js"; // firebase CDN
 import { renderCategoryView, escapeHTML } from "./category-folders.js";
+import { showSubmittedToast } from "./toast.js";
 
 // Queries all found items from firestore
 const foundItemsCollection = collection(db, "foundItems");
@@ -27,3 +28,5 @@ renderCategoryView({
         </div>
     `
 });
+
+showSubmittedToast("✓ Found item uploaded successfully!");

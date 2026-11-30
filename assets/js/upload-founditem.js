@@ -76,7 +76,7 @@ formElement.addEventListener("submit", async (event) => {
         await addDoc(foundItemsCollection, newFoundItem);
 
         // navigate to the found items page
-        window.location.href = "founditems.html";
+        window.location.href = "founditems.html?category=" + encodeURIComponent(category) + "&submitted=1";
     } catch (error) {
         // If anything fails, let the user know and allow them to try again
         console.error("Uploading found item failed:", error);

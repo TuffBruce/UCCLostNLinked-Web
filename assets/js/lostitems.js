@@ -3,6 +3,7 @@
 import { db } from "./firebase.js"
 import { getDocs, collection } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js"; // firebase CDN
 import { renderCategoryView, escapeHTML } from "./category-folders.js";
+import { showSubmittedToast } from "./toast.js";
 
 // Queries all lost items from firestore
 const lostItemsCollection = collection(db, "lostItems");
@@ -29,3 +30,5 @@ renderCategoryView({
         </div>
     `
 });
+
+showSubmittedToast("✓ Your lost item was reported successfully!");

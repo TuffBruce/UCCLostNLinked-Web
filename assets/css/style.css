@@ -411,6 +411,29 @@ form {
     background-color: #bbcdf6;
 }
 
+/* Green success pop-up shown after submitting an item */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2e7d32;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    max-width: 90vw;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+.toast-hide {
+    opacity: 0;
+}
+
 /* For screens between 0px to 900px, apply this style. This is important as it allows the layout to adapt to mobile devices or small computers as well. */
 @media (max-width: 900px) {
     /* navbar layout change on mobile */
