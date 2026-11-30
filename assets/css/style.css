@@ -198,6 +198,20 @@ form {
     background-color: #bbcdf6;
 }
 
+/* Small italic tip under the Upload Photo button */
+.photo-hint {
+    font-size: 14px;
+    color: #555;
+    margin: -4px 0 0 0;
+}
+
+/* Groups of fields that appear or hide depending on Uniform / Non-uniform */
+.form-section:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 
 /*  */
 .settings-card {

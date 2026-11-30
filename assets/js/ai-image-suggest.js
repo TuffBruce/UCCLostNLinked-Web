@@ -52,11 +52,17 @@ function parseAIJson(text) {
     return JSON.parse(match[0]);
 }
 
-function setupAIImageSuggest(imageInput, titleInput, categoryInput, loadingMessage) {
+// shouldRun (optional): a function that returns false when the AI should be skipped,
+// e.g. on Report Lost Item when the item is a uniform. If not given, the AI always runs.
+function setupAIImageSuggest(imageInput, titleInput, categoryInput, loadingMessage, shouldRun = () => true) {
     imageInput.addEventListener("change", async () => {
         const file = imageInput.files[0];
         // if the user cancelled or picked a non-image file, skip the AI
         if (!file || !file.type.startsWith("image/")) {
+            return;
+        }
+        // skip the AI when the page says it isn't needed (e.g. uniform items)
+        if (!shouldRun()) {
             return;
         }
 

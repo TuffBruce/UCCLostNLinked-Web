@@ -24,6 +24,14 @@
     <div class="content">
         <form id="upload-list-item-form" class="card hidden">
             <h1>Upload Found Item</h1>
+            <!-- Add Photo (AI can fill in the title and category) -->
+            <label for="item-photo" class="form-label">Add Photo</label>
+            <input type="file" id="item-photo" class="file-input-hidden" accept="image/*" required>
+            <label for="item-photo" class="upload-photo-btn">Upload Photo</label>
+            <p class="photo-hint"><i>Upload a photo and AI will fill in the item title and category for you.</i></p>
+
+            <!-- Image Preview -->
+            <img id="image-preview" class="hidden" style="max-width: 100%;">
             <!-- Item title -->
             <label for="item-title" class="form-label">Item Title / Name</label>
             <input type="text" id="item-title" class="form-input" required>
@@ -43,13 +51,6 @@
             <!-- Date Found -->
             <label for="date-found" class="form-label">Date Found</label>
             <input type="date" id="date-found" class="form-input" required>
-            <!-- Add Photo -->
-            <label for="item-photo" class="form-label">Add Photo</label>
-            <input type="file" id="item-photo" class="file-input-hidden" accept="image/*" required>
-            <label for="item-photo" class="upload-photo-btn">Upload Photo</label>
-
-            <!-- Image Preview -->
-            <img id="image-preview" class="hidden" style="max-width: 100%;">
             
             <button type="submit" id="submit-btn" class="btn">Upload Found Item</button>
         </form>

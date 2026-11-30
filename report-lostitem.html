@@ -24,21 +24,57 @@
     <div class="content">
         <form id="report-list-item-form" class="card">
             <h1>Report Lost Item</h1>
-            <!-- Item title -->
-            <label for="item-title" class="form-label">Item Title / Name</label>
-            <input type="text" id="item-title" class="form-input" required>
-            <!-- Item Category -->
-            <label for="item-category" class="form-label">Item Category</label>
-            <select id="item-category" class="form-input" required>
-                <option value="" hidden></option>
-                <option value="clothing">Clothing</option>
-                <option value="shoes">Shoes</option>
-                <option value="bottles">Bottles</option>
-                <option value="stationary">Stationary</option>
-                <option value="others">Others</option>
+
+            <!-- Item Type: Uniform or Non-uniform (chosen first) -->
+            <label for="item-type" class="form-label">Is it a uniform item?</label>
+            <select id="item-type" class="form-input" required>
+                <option value="" hidden>Choose one...</option>
+                <option value="uniform">Uniform</option>
+                <option value="non-uniform">Non-uniform</option>
             </select>
-            <div 
-                id="category-loading-message" class="hidden">AI choosing category...
+
+            <!-- Add Photo -->
+            <label for="item-photo" class="form-label">Add Photo</label>
+            <input type="file" id="item-photo" class="file-input-hidden" accept="image/*" required>
+            <label for="item-photo" class="upload-photo-btn">Upload Photo</label>
+            <p id="photo-hint" class="photo-hint"><i>Tip: upload a photo first, and AI will fill in the item title and category for you.</i></p>
+
+            <!-- Image Preview -->
+            <img id="image-preview" class="hidden" style="max-width: 100%;">
+
+            <!-- Uniform Item (only shown for uniform items) -->
+            <div id="uniform-section" class="form-section hidden">
+                <label for="uniform-item" class="form-label">Uniform Item</label>
+                <select id="uniform-item" class="form-input">
+                    <option value="" hidden>Choose an item...</option>
+                    <option value="1/4 Zip">1/4 Zip</option>
+                    <option value="Hoodie">Hoodie</option>
+                    <option value="Pants">Pants</option>
+                    <option value="Shirt">Shirt</option>
+                    <option value="Blazer">Blazer</option>
+                    <option value="Jacket">Jacket</option>
+                    <option value="Hat">Hat</option>
+                </select>
+            </div>
+
+            <!-- Item Title (only shown for non-uniform items) -->
+            <div id="title-section" class="form-section hidden">
+                <label for="item-title" class="form-label">Item Title / Name</label>
+                <input type="text" id="item-title" class="form-input">
+            </div>
+
+            <!-- Item Category (only shown for non-uniform items; uniform items are always "clothing") -->
+            <div id="category-section" class="form-section hidden">
+                <label for="item-category" class="form-label">Item Category</label>
+                <select id="item-category" class="form-input">
+                    <option value="" hidden></option>
+                    <option value="clothing">Clothing</option>
+                    <option value="shoes">Shoes</option>
+                    <option value="bottles">Bottles</option>
+                    <option value="stationary">Stationary</option>
+                    <option value="others">Others</option>
+                </select>
+                <div id="category-loading-message" class="hidden">AI choosing category...</div>
             </div>
 
             <!-- Item's Last Known Location -->
@@ -51,13 +87,6 @@
             <label for="distinguishing-features" class="form-label">Distinguishing Features (optional)</label>
             <textarea id="distinguishing-features" class="form-input" rows="3"
             placeholder="e.g. name tag inside collar, small tear on left sleeve, keychain attached"></textarea>
-            <!-- Add Photo -->
-            <label for="item-photo" class="form-label">Add Photo</label>
-            <input type="file" id="item-photo" class="file-input-hidden" accept="image/*" required>
-            <label for="item-photo" class="upload-photo-btn">Upload Photo</label>
-
-            <!-- Image Preview -->
-            <img id="image-preview" class="hidden" style="max-width: 100%;">
 
             <button type="submit" id="submit-btn" class="btn">Report Lost Item</button>
         </form>

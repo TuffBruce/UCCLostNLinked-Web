@@ -1,4 +1,6 @@
-// This script is responsible for handling the user's reporting of a lost item on the "Report Lost Item" page. This includes the importing of Gemini as an AI Model for item categorization
+// This script is responsible for handling the user's reporting of a lost item on the "Report Lost Item" page.
+// Users first choose Uniform or Non-uniform: uniform items are picked from a dropdown, non-uniform items get a typed title.
+// This includes the importing of Gemini as an AI Model for item categorization
 import { db, storage } from "./firebase.js"
 import { setupAICategory } from "./ai-category.js";
 import { setupAIImageSuggest } from "./ai-image-suggest.js";
@@ -7,14 +9,43 @@ import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/fireba
 
 // Querying elements from the HTML
 const formElement = document.getElementById("report-list-item-form");
+const itemTypeSelect = document.getElementById("item-type");
+const uniformSection = document.getElementById("uniform-section");
+const uniformSelect = document.getElementById("uniform-item");
+const titleSection = document.getElementById("title-section");
 const titleInput = document.getElementById("item-title");
-const locationInput = document.getElementById("last-known-location");
+const categorySection = document.getElementById("category-section");
 const categoryInput = document.getElementById("item-category");
+const photoHint = document.getElementById("photo-hint");
+const locationInput = document.getElementById("last-known-location");
 const featuresInput = document.getElementById("distinguishing-features");
 const dateInput = document.getElementById("date-lost");
 const imageInput = document.getElementById("item-photo");
 const buttonElement = document.getElementById("submit-btn");
 const categoryLoadingMessage = document.getElementById("category-loading-message");
+
+
+// Show the right fields depending on whether the item is a uniform or not
+function updateItemType() {
+    const isUniform = itemTypeSelect.value === "uniform";
+    const isNonUniform = itemTypeSelect.value === "non-uniform";
+
+    // Uniform: show the uniform dropdown
+    uniformSection.classList.toggle("hidden", !isUniform);
+    uniformSelect.required = isUniform;
+
+    // Non-uniform: show the title box and category dropdown
+    titleSection.classList.toggle("hidden", !isNonUniform);
+    titleInput.required = isNonUniform;
+    categorySection.classList.toggle("hidden", !isNonUniform);
+    categoryInput.required = isNonUniform;
+
+    // The AI tip only applies to non-uniform items (uniform items don't need a title or category typed)
+    photoHint.classList.toggle("hidden", isUniform);
+}
+
+itemTypeSelect.addEventListener("change", updateItemType);
+updateItemType(); // set the starting state when the page loads
 
 
 // Form submission: no login needed, anyone can report a lost item
@@ -23,10 +54,13 @@ formElement.addEventListener("submit", async (event) => {
     buttonElement.disabled = true; // does not allow the user to click the button again while it is being submitted
 
     try {
+        const isUniform = itemTypeSelect.value === "uniform";
+
         // extract the values of the inputs
-        const title = titleInput.value;
+        // Uniform items get their title from the dropdown and are always "clothing"
+        const title = isUniform ? "Uniform – " + uniformSelect.value : titleInput.value;
+        const category = isUniform ? "clothing" : categoryInput.value;
         const location = locationInput.value;
-        const category = categoryInput.value;
         const features = featuresInput.value.trim();
         const dateLost = dateInput.value;
         const imageFile = imageInput.files[0];
@@ -55,6 +89,7 @@ formElement.addEventListener("submit", async (event) => {
         // construct the lost item object to be saved in firestore
         const newLostItem = {
             itemTitle: title,
+            itemType: itemTypeSelect.value, // "uniform" or "non-uniform"
             lastKnownLocation: location,
             lostItemCategory: category,
             distinguishingFeatures: features,
@@ -100,5 +135,7 @@ imageInput.addEventListener("change", () => {
 
 // AI Filter Feature: When the setupAICategory function is called, it will set up the event listener for the title input.
 setupAICategory(titleInput, categoryInput, categoryLoadingMessage);
-// AI Image Feature: suggest a title and category from the uploaded photo
-setupAIImageSuggest(imageInput, titleInput, categoryInput, categoryLoadingMessage);
+// AI Image Feature: suggest a title and category from the uploaded photo.
+// Skipped for uniform items, since their title and category come from the uniform dropdown.
+setupAIImageSuggest(imageInput, titleInput, categoryInput, categoryLoadingMessage,
+    () => itemTypeSelect.value !== "uniform");
